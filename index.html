@@ -60,7 +60,7 @@ const ts=asDate(iso(new Date())).getTime();
 const next=periods.filter(p=>{let min=asDate(p.von);min.setDate(min.getDate()-14);return ts>=min.getTime()&&ts<=asDate(p.bis).getTime()}).sort((a,b)=>a.von.localeCompare(b.von));
 document.getElementById("no-vacation").hidden=next.length>0;
 if(!next.length)document.getElementById("no-vacation").textContent="Derzeit ist keine Praxisschließung angekündigt.";
-document.getElementById("vacation-notices").innerHTML=next.map(p=>{let running=ts>=asDate(p.von).getTime();let span=p.von===p.bis?"am <b>"+fmt(p.von)+"</b>":"vom <b>"+fmt(p.von)+"</b> bis einschließlich <b>"+fmt(p.bis)+"</b>";
+document.getElementById("vacation-notices").innerHTML=next.map(p=>{let running=ts>=asDate(p.von).getTime();let span=p.zeit?"am <b>"+fmt(p.von)+"</b> "+p.zeit:(p.von===p.bis?"am <b>"+fmt(p.von)+"</b>":"vom <b>"+fmt(p.von)+"</b> bis einschließlich <b>"+fmt(p.bis)+"</b>");
 return '<div class="notice"><span class="status">'+(running?"Unsere Praxis ist derzeit geschlossen":"Vorankündigung: Praxisschließung")+'</span><p>Unsere Praxis bleibt '+span+' geschlossen.</p><p><strong>Die Vertretung übernehmen:</strong></p>'+(p.von==="2026-11-27"&&p.bis==="2026-11-27"?representationsWithoutRahden:representations)+'</div>'}).join("");
 }
 const vacationSource="https://raw.githubusercontent.com/BAG856/name-bag-schoepf-grape/praxisurlaub-test/daten/praxisschliessungen.json";
